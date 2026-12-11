@@ -1,52 +1,80 @@
-# Multi-Step LLM Chain
+# 🔗 Multi-Step LLM Chain
 
-A beginner-friendly Generative AI project that converts a topic into a polished article using a **four-step LLM workflow** built with Python, Streamlit, LangChain, and Google Gemini.
+A practical Generative AI project built using **Python, LangChain, Google Gemini, and Streamlit**.
 
-## What I learned
+This project demonstrates how multiple LLM operations can be connected to create an automated AI workflow.
 
-Today I learned what a **multi-step LLM chain** is and how to connect multiple LLM tasks so that the output of one step becomes the input to the next step.
+## 📌 About the Project
 
-I applied these concepts by building an article-generation workflow:
+A Multi-Step LLM Chain application that transforms a simple user topic into a polished article through four connected AI operations.
 
-1. **Outline generation** – creates a structured outline from the topic.
-2. **Draft generation** – writes an article using the outline.
-3. **Review** – checks the draft and suggests improvements.
-4. **Final polishing** – applies the review and produces the final article.
+Instead of asking an LLM to perform everything in one prompt, this application divides the task into smaller steps.
 
-## Real-world example
+## 📚 What I Learned Today
 
-Think about preparing a college assignment:
+Today, I learned **LangChain Fundamentals** and understood how LangChain helps developers build applications powered by Large Language Models (LLMs).
 
-- First, plan the headings.
-- Next, write the content under those headings.
-- Then, review the content for mistakes.
-- Finally, prepare the clean final version.
+### Concepts I Learned and Applied
 
-The app follows the same process, with an LLM helping at every stage.
+- What is LangChain?
+- LLMs and how to integrate them into applications.
+- Prompt Templates.
+- Output Parsers.
+- Sequential LLM Chains.
+- LangChain Expression Language (LCEL).
+- RunnablePassthrough.
+- Connecting multiple LLM operations.
+- Passing outputs from one chain to another.
 
-## Concepts demonstrated
+### 💡 How I Applied My Learning
 
-- Large Language Models (LLMs)
-- Prompt templates
-- Output parsers
-- Sequential workflows
-- LangChain Expression Language (LCEL)
-- Passing outputs between chain steps
-- Environment variables and API-key safety
-- Streamlit user interface
+After understanding LangChain fundamentals, I applied those concepts by developing this Multi-Step LLM Chain project.
 
-## Tech stack
+I created a workflow where each LLM operation depends on the output of the previous operation.
+
+## ⚙️ Project Workflow
+
+| Step | Operation | Description |
+|---|---|---|
+| 1 | Outline Generation | Generates an article outline. |
+| 2 | Draft Generation | Creates an article using the outline. |
+| 3 | Content Review | Reviews the draft and identifies improvements. |
+| 4 | Final Polishing | Generates the final improved article. |
+
+## 🏗️ Architecture
+
+```text
+        USER INPUT
+             |
+             v
+      OUTLINE GENERATION
+             |
+             v
+       DRAFT GENERATION
+             |
+             v
+        CONTENT REVIEW
+             |
+             v
+        FINAL POLISHING
+             |
+             v
+        FINAL ARTICLE
+```
+
+## 🛠️ Technologies Used
 
 - Python
 - LangChain
-- Google Gemini API (`gemini-2.5-flash`)
+- Google Gemini API
 - Streamlit
-- python-dotenv
+- Python-dotenv
 
-## Project structure
+## 📂 Project Structure
 
 ```text
 multi-step-llm-chain/
+│
 ├── main.py
 ├── requirements.txt
 ├── .env.example
@@ -54,82 +82,69 @@ multi-step-llm-chain/
 └── README.md
 ```
 
-## Setup and run
+## 🚀 Installation and Execution
 
-### 1. Clone the repository
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/multi-step-llm-chain.git
+```
+
+**2. Navigate into the project**
+
+```bash
 cd multi-step-llm-chain
 ```
 
-### 2. Create and activate a virtual environment
-
-Windows:
+**3. Install dependencies**
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
-macOS/Linux:
+**4. Configure API key**
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-### 3. Install packages
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-### 4. Add your Gemini API key
-
-Create a file named `.env` in the project folder and add:
+Create a `.env` file:
 
 ```env
-GOOGLE_API_KEY=your_actual_api_key
+GOOGLE_API_KEY=your_api_key
 ```
 
-Get an API key from Google AI Studio. Never upload `.env` to GitHub.
-
-### 5. Run the application
+**5. Run the application**
 
 ```bash
 streamlit run main.py
 ```
 
-## How the chain works
+## 🎯 Learning Outcome
 
-```text
-User enters a topic
-        |
-        v
-[Step 1: Outline Chain]
-        |
-        v
-[Step 2: Draft Chain]
-        |
-        v
-[Step 3: Review Chain]
-        |
-        v
-[Step 4: Final Polish Chain]
-        |
-        v
-   Final article
-```
+Through this project, I understood how to:
 
-In code, `RunnablePassthrough.assign()` keeps the earlier data and adds each new result. This lets the next chain access the original topic and the outputs generated by previous steps.
+- Build LLM-powered applications using LangChain.
+- Create reusable prompt templates.
+- Connect multiple LLM chains.
+- Design sequential AI workflows.
+- Pass data between different AI operations.
+- Build a practical Generative AI application.
 
-## Important note
+## 👨‍💻 About Me
 
-This project makes four LLM calls for each article. API usage and rate limits may apply. The model name is configured in `main.py` and can be changed to another model supported by your Google account and installed integration.
+**Likhith R**
 
-## Author
+5th Semester – Information Science and Engineering (ISE)
 
-**Likhith R**  
-5th Semester, Information Science and Engineering (ISE)  
-Don Bosco Institute of Technology (DBIT), Bengaluru
+Don Bosco Institute of Technology (DBIT), Bengaluru.
+
+Currently learning and building projects in:
+
+- Artificial Intelligence
+- Generative AI
+- Large Language Models (LLMs)
+- Python
+- LangChain
+
+**My goal:** To become an AI Engineer and secure a good internship by continuously learning, implementing concepts, and building real-world projects.
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
